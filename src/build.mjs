@@ -1,10 +1,21 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
+import { createHash } from 'node:crypto';
 
 const names = { en: 'English', nl: 'Nederlands', de: 'Deutsch', fr: 'Français', es: 'Español' };
 const pages = { home: '', privacy: 'privacy/', support: 'support/' };
 const read = file => readFileSync('src/' + file, 'utf8').trim();
+// Give each changed stylesheet or script a fresh cache key on GitHub Pages.
+function asset(name) {
+  const file = 'assets/' + name;
+  const version = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
+  return file + '?v=' + version;
+}
+
 const layout = read('layout.html').replaceAll('{{links}}', read('links.html'));
+const stylesheet = asset('site.css');
+const preferencesScript = asset('preferences.js');
+const guide = asset('guide.js');
 const keys = Object.keys(JSON.parse(read('locales/en.json'))).sort();
 const github = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
 const mail = 'jarikokkerman@hotmail.nl';
@@ -47,10 +58,11 @@ for (const [lang, native] of Object.entries(names)) {
     const current = name => page === name ? ' aria-current="page"' : '';
     const values = {
       ...strings, lang, native, page, code: lang.toUpperCase(), root, base, alternates, languages,
+      stylesheet, preferencesScript,
       title: strings[page + 'Meta'], description: strings[page + 'Description'],
       homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
       supportSubject: encodeURIComponent(copy.supportMail),
-      guideScript: page === 'home' ? `<script defer src="${root}assets/guide.js"></script>` : ''
+      guideScript: page === 'home' ? `<script defer src="${root}${guide}"></script>` : ''
     };
     const html = layout.replace('{{content}}', read(page + '.html'))
       .replaceAll('{{watchFace}}', read('watch.html'))
