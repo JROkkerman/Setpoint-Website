@@ -1,0 +1,204 @@
+@layer components {
+  /* Each preview stays visible even when the interactive tours are unavailable. */
+  .device {
+    @apply relative flex flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-panel transition-colors;
+    --pad: clamp(1.25rem, 2.25vw, 2rem);
+    padding: var(--pad);
+    container-type: inline-size;
+  }
+  .device h2 { font-size: clamp(1.5rem, 9.2cqi, 2rem); }
+  .device p { @apply mb-5 grow leading-relaxed text-soft; text-wrap: pretty; }
+  .explore, .restart {
+    @apply inline-flex min-h-9 w-fit cursor-pointer items-center gap-2 text-left font-bold text-ball;
+  }
+  .explore::after { content: ""; position: absolute; inset: 0; border-radius: 2rem; }
+  .device:has(:focus-visible) { @apply outline-2 outline-offset-4 outline-ball; }
+  .explore:focus-visible { outline: none; }
+  .device:has(.explore:hover) { @apply border-ball/55; }
+  .visual, .stage {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse closest-side, #30846363, transparent 100%);
+  }
+  [data-theme="light"] :is(.visual, .stage) {
+    background: radial-gradient(ellipse closest-side, #a5e3c696, transparent 100%);
+  }
+  .visual {
+    margin: .75rem calc(-1 * var(--pad)) 1rem;
+    height: clamp(15rem, 103cqi, 21.75rem);
+    transition: transform .3s ease;
+  }
+  .visual > * { grid-area: 1 / 1; }
+  @media (hover: hover) {
+    .device:has(.explore:hover) .visual { transform: translateY(-4px) scale(1.025); }
+  }
+  @media (max-width: 47.999rem) {
+    .device { --pad: 1.5rem; }
+    .visual { height: min(105cqi, 20rem); }
+  }
+
+  /* Keep the display ratios and the rounded corners of each app capture. */
+  .frame {
+    --edge: clamp(4px, .55vw, 7px);
+    position: relative;
+    background: #020303;
+    padding: var(--edge);
+    border-radius: 8% / 11%;
+    box-shadow: 0 0 0 1px #535955, 0 0 0 2px #a0a9a7, 0 0 0 3px #363939, 0 13px 22px -6px #0007;
+  }
+  .frame img { width: 100%; height: auto; border-radius: 6.6% / 9.5%; }
+  .frame.phone { border-radius: 16% / 7.6%; }
+  .frame.phone img { border-radius: 14% / 6.5%; }
+  .frame.phone::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--edge) + 1.3%);
+    left: 36%;
+    width: 28%;
+    height: 3.3%;
+    background: black;
+    border-radius: 99px;
+  }
+  .visual .frame { --edge: clamp(3px, 1.28cqi, 5px); }
+  .visual .phone { width: min(41cqi, 8.6rem); transform: translate(35%, 3%) rotate(6deg); }
+  .visual .back { transform: translate(-36%, -3%) rotate(-7deg); }
+  .visual .duo { width: min(98cqi, 21rem); }
+  .duo::after, .tabletop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--axis, to right), transparent 48%, #0001 49.6%, #fff1 50.6%, transparent 52%);
+  }
+  .outer, .tabletop { border-radius: 10% / 7%; }
+  .outer img, .tabletop img { border-radius: 8.5% / 6%; }
+  .tabletop::after { --axis: to bottom; }
+
+  /* The Watch face is also the playable scoring demo. */
+  .wrist {
+    width: min(58cqi, 12rem);
+    position: relative;
+    container-type: inline-size;
+    isolation: isolate;
+    color: #fff;
+    text-align: center;
+    font-weight: 650;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    filter: drop-shadow(0 10px 10px #0004);
+  }
+  .strap {
+    position: absolute;
+    z-index: -2;
+    inset: -19% 13%;
+    border-radius: 18% / 24%;
+    background:
+      linear-gradient(90deg, #0006, transparent 8%, #fff1 18%, transparent 30% 67%, #fff1 83%, #0006),
+      linear-gradient(#162820, #588168 6%, #203729 14% 86%, #527a61 94%, #182b21);
+  }
+  .case {
+    position: relative;
+    padding: 5.3%;
+    border-radius: 26% / 22%;
+    background: linear-gradient(125deg,#d4d7d4, #343536 9%, #848988 35%, #444847 67%, #a9ada9 87%, #343937);
+    box-shadow: inset 0 0 2px 1px #dce1dc, 0 0 0 1px #121513, 0 5px 10px #0005;
+  }
+  .case::before, .case::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -5.3%;
+    top: 20%;
+    width: 8%;
+    height: 18%;
+    border-radius: 28%;
+    background: repeating-linear-gradient(#0005 0 1px, transparent 1px 2px), linear-gradient(#505654, #c0c6c3 40%, #222523);
+    border: 1px solid #525654;
+  }
+  .case::after { top: 55%; height: 26%; right: -1.7%; border-radius: 1rem; background: #5e6360; }
+  .face {
+    border-radius: 24% / 20%;
+    padding: 7% 4.5% 6%;
+    background: #061311;
+    box-shadow: 0 0 0 3cqi #020303, 0 0 0 3.4cqi #ffffff38;
+    font-size: 6.2cqi;
+  }
+  .phase { color: #b6c8c0; }
+  .teams { display: flex; gap: 2.5cqi; margin-block: 4cqi; }
+  .teams button {
+    display: grid;
+    place-items: center;
+    padding-block: 3cqi;
+    width: 50%;
+    gap: .6cqi;
+    background: #d6fb57;
+    border-radius: 7.5cqi;
+    color: #061311;
+  }
+  .teams button + button { background: #8fdef0; }
+  .team { display: flex; align-items: center; gap: 1.4cqi; }
+  .team::before { content: ""; width: 3cqi; height: 3cqi; border-radius: 50%; background: currentColor; }
+  .teams button + button .team::before { border-radius: 12%; transform: rotate(45deg); }
+  .teams b { font: 980 18cqi/1.1 var(--font-display); letter-spacing: -.05em; }
+  .games { display: flex; align-items: center; gap: 1.2cqi; font-size: 5cqi; }
+  .games img { width: 5cqi; height: 5cqi; filter: brightness(.1); }
+  .team:lang(es) { font-size: 5.4cqi; }
+  .instruction { font-size: 6.5cqi; font-weight: 730; }
+  .undo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqi;
+    border-radius: 100px;
+    background: #27332f;
+    margin-top: 4cqi;
+    width: 84%;
+    min-height: 16cqi;
+  }
+  .undo-icon { width: 7cqi; height: 7cqi; }
+  .face button { cursor: pointer; touch-action: manipulation; }
+  .face button:active { transform: scale(.96); }
+  .face button:disabled { opacity: .7; cursor: default; }
+  .face button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+
+  body:has(.tour[open]) { overflow: hidden; }
+  .tour {
+    @apply m-auto rounded-[2rem] border border-ink/15 bg-panel p-0 text-ink shadow-2xl;
+    width: min(94vw, 62rem);
+    max-height: 94dvh;
+    overscroll-behavior: contain;
+  }
+  .tour::backdrop { background: #010906b8; backdrop-filter: blur(9px); }
+  .tour[open] { display: grid; grid-template-columns: 56% 44%; align-items: center; }
+  .stage {
+    --height: clamp(21rem, 80dvh, 35rem);
+    height: calc(var(--height) + 4rem);
+    container-type: inline-size;
+    touch-action: pan-y pinch-zoom;
+  }
+  .stage .phone { width: min(82cqi, var(--height) * .46); }
+  .stage .duo { width: min(93cqi, var(--height) * 1.41); }
+  .stage :is(.outer, .tabletop) { width: min(85cqi, var(--height) * .69); }
+  .stage .wrist { width: min(73cqi, var(--height) * .6, 19rem); }
+  .description { padding: 4rem clamp(1.5rem, 4vw, 3.5rem) 4rem 1rem; }
+  .description h2 { @apply mb-3 text-lg tracking-tight text-ball; }
+  .tour:not([data-device="watch"]) .slide { min-height: 15rem; }
+  .slide h3 { font-size: clamp(1.875rem, 3.5vw, 2.65rem); hyphens: auto; }
+  .slide p { @apply mt-4 text-lg leading-relaxed text-soft; }
+  .controls, .restart { @apply mt-8 flex items-center gap-4; }
+  .counter { @apply text-sm font-bold text-muted tabular-nums; }
+  .round { @apply grid size-12 cursor-pointer place-items-center rounded-full border border-ink/15 bg-panel text-ink hover:border-ball hover:text-ball; }
+  .dismiss { @apply absolute top-4 right-4 z-10 size-11; }
+  @media (max-width: 47.999rem) {
+    .tour[open] { grid-template-columns: 100%; }
+    .tour:not([data-device="watch"]) .slide { min-height: 8.75rem; }
+    .stage { --height: clamp(15rem, min(50dvh, 94dvh - 17.5rem), 29rem); height: calc(var(--height) + 2.75rem); }
+    .tour[data-device="duo"] .stage { --height: clamp(14rem, min(44dvh, 94dvh - 17.5rem), 25rem); }
+    .description { padding: .5rem 1.375rem 1.375rem; }
+    .description h2 { @apply mb-1 text-base; }
+    .slide h3 { font-size: 1.625rem; }
+    .slide p { @apply mt-2 text-base leading-snug; }
+    .controls, .restart { margin-top: 1rem; }
+    .controls { justify-content: space-between; }
+    .dismiss { top: .65rem; right: .65rem; }
+  }
+}

@@ -29,4 +29,4 @@ Review the published policy against the in-app text and shipping data flows with
 
 ## Assets
 
-The court artwork, app icon and localized screenshots are from Setpoint. The guide uses simulator screenshots in `assets/screens/{language}-{theme}-{step}.png`. Steps are `setup`, `score` and `trends`. The website serves [Nunito](assets/nunito-LICENSE.txt) and [Tailwind CSS](assets/tailwind-LICENSE.txt) locally.
+The court artwork, app icon and localized screenshots are from Setpoint. The device tours and guide use `assets/screens/{language}-{theme}-{step}.png`. The iPhone screens (`setup`, `score`, `trends`, `stats`, `history`, `rivals`, `share`) are simulator captures with sample data. The iPhone Duo screens (`duo`, `outer`, `tabletop`) render the app’s SwiftUI scoreboard with example data in the three layouts. The device frames are CSS illustrations. The Apple Watch preview in `src/watch.html` and `assets/guide.js` simulates a service game from 30–15, with no connection to the app or Health. The website serves [Nunito](assets/nunito-LICENSE.txt) and [Tailwind CSS](assets/tailwind-LICENSE.txt) locally.

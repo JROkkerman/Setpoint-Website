@@ -21,7 +21,7 @@ function format(text, subject) {
 for (const [lang, native] of Object.entries(names)) {
   const copy = JSON.parse(read('locales/' + lang + '.json'));
   assert.deepEqual(Object.keys(copy).sort(), keys, 'Translation keys for ' + lang);
-  for (const screen of ['setup', 'score', 'trends']) {
+  for (const screen of ['setup', 'score', 'trends', 'stats', 'rivals', 'history', 'share', 'duo', 'outer', 'tabletop']) {
     for (const theme of ['light', 'dark']) {
       const file = `assets/screens/${lang}-${theme}-${screen}.png`;
       assert(existsSync(file), 'Missing screenshot ' + file);
@@ -53,6 +53,7 @@ for (const [lang, native] of Object.entries(names)) {
       guideScript: page === 'home' ? `<script defer src="${root}assets/guide.js"></script>` : ''
     };
     const html = layout.replace('{{content}}', read(page + '.html'))
+      .replaceAll('{{watchFace}}', read('watch.html'))
       .replace(/{{(\w+)}}/g, (_, key) => {
         assert(Object.hasOwn(values, key), 'Unknown template key ' + key);
         return values[key];

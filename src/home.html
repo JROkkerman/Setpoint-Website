@@ -13,29 +13,66 @@
       </div>
     </section>
 
-    <section aria-label="{{features}}" class="wrap features grid gap-4 md:grid-cols-3 lg:gap-5">
-      <article>
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M7.5 5.4 8 2.7a1 1 0 0 1 1-.8h6a1 1 0 0 1 1 .8l.5 2.7m0 13.2-.5 2.7a1 1 0 0 1-1 .8H9a1 1 0 0 1-1-.8l-.5-2.7M20.5 9v2M12 8.5v3.7l2.2 1.3"/></svg>
-        <div>
-          <h2>{{wrist}}</h2>
-          <p>{{wristCopy}}</p>
+    <section id="devices" aria-label="{{features}}" class="wrap grid gap-5 md:grid-cols-3">
+      <article class="device" data-device="phone">
+        <h2>iPhone</h2>
+        <div class="visual" aria-hidden="true">
+          <div class="frame phone back"><img src="{{root}}assets/screens/{{lang}}-dark-stats.png" data-preview="stats" width="504" height="1096" alt=""></div>
+          <div class="frame phone"><img src="{{root}}assets/screens/{{lang}}-dark-score.png" data-preview="score" width="504" height="1096" alt=""></div>
         </div>
+        <p>{{phoneText}}</p>
+        <button hidden class="explore" aria-haspopup="dialog">{{phoneAction}} <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <template>
+          <div data-screen="score"><h3>{{rallyTitle}}</h3><p>{{rallyText}}</p></div>
+          <div data-screen="setup"><h3>{{rulesTitle}}</h3><p>{{rulesText}}</p></div>
+          <div data-screen="stats"><h3>{{statsTitle}}</h3><p>{{statsText}}</p></div>
+          <div data-screen="history"><h3>{{historyTitle}}</h3><p>{{historyText}}</p></div>
+          <div data-screen="trends"><h3>{{formTitle}}</h3><p>{{formText}}</p></div>
+          <div data-screen="rivals"><h3>{{rivalsTitle}}</h3><p>{{rivalsText}}</p></div>
+          <div data-screen="share"><h3>{{cardTitle}}</h3><p>{{cardText}}</p></div>
+        </template>
       </article>
-      <article>
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8M7.6 7.6a6.2 6.2 0 0 0 0 8.8m8.8-8.8a6.2 6.2 0 0 1 0 8.8M12 12v9"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>
-        <div>
-          <h2>{{together}}</h2>
-          <p>{{togetherCopy}}</p>
-        </div>
+      <article class="device" data-device="watch">
+        <h2>Apple Watch</h2>
+        <div class="visual" aria-hidden="true" inert>{{watchFace}}</div>
+        <p>{{watchText}}</p>
+        <button hidden class="explore" aria-haspopup="dialog">{{watchAction}} <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <template>
+          <div data-screen="watch"><h3>{{trialTitle}}</h3><p>{{trialText}}</p></div>
+        </template>
       </article>
-      <article>
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><rect x="2.3" y="12" width="5" height="9.2" rx="1.6"/><rect x="9.5" y="7.5" width="5" height="13.7" rx="1.6"/><rect x="16.7" y="2.8" width="5" height="18.4" rx="1.6"/></g></svg>
-        <div>
-          <h2>{{progress}}</h2>
-          <p>{{progressCopy}}</p>
+      <article class="device" data-device="duo">
+        <h2>iPhone Duo</h2>
+        <div class="visual" aria-hidden="true">
+          <div class="frame duo"><img src="{{root}}assets/screens/{{lang}}-dark-duo.png" data-preview="duo" width="1522" height="1071" alt=""></div>
         </div>
+        <p>{{duoText}}</p>
+        <button hidden class="explore" aria-haspopup="dialog">{{duoAction}} <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <template>
+          <div data-screen="duo"><h3>{{openTitle}}</h3><p>{{openText}}</p></div>
+          <div data-screen="outer"><h3>{{outerTitle}}</h3><p>{{outerText}}</p></div>
+          <div data-screen="tabletop"><h3>{{tabletopTitle}}</h3><p>{{tabletopText}}</p></div>
+        </template>
       </article>
     </section>
+
+    <dialog aria-labelledby="device-title" class="tour">
+      <button class="round dismiss" aria-label="{{close}}" autofocus><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <div class="stage">
+        <div class="frame" hidden><img alt=""></div>
+        {{watchFace}}
+      </div>
+      <div class="description">
+        <h2 id="device-title"></h2>
+        <div aria-live="polite" aria-atomic="true" class="slide"></div>
+        <div class="controls">
+          <button class="round previous" aria-label="{{previous}}"><svg class="size-5 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <span class="counter"></span>
+          <button class="round next" aria-label="{{next}}"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <button class="restart" hidden><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg> {{restart}}</button>
+      </div>
+    </dialog>
 
     <section class="wrap guide" id="how-to-play" aria-labelledby="guide-title">
       <div class="steps">

@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "./devices.css";
 @source "./*.html";
 
 @font-face {
@@ -60,7 +61,7 @@
     line-height: 1;
   }
   .wordmark img { width: .93em; height: auto; }
-  .navigation { @apply ml-auto hidden items-center gap-6 lg:flex xl:gap-9; }
+  .navigation { @apply ml-auto hidden items-center gap-5 lg:flex xl:gap-8; }
   header nav { @apply text-base font-semibold; letter-spacing: -.018em; }
   header nav a, footer nav a { @apply relative hover:text-ball; }
   header nav a[aria-current] { @apply text-ball; }
@@ -151,12 +152,8 @@
     margin-block: 1.65rem 2.15rem;
     text-wrap: pretty;
   }
-  .features article { @apply rounded-[26px] border border-ink/8 bg-panel; padding: clamp(1.5rem,2.1vw,2rem); }
-  .feature-icon { @apply mb-5 size-9 shrink-0 text-ball; }
   .actions .button { min-width: 0; text-align: center; }
   .actions svg { flex-shrink: 0; }
-  .features h2 { font-size: clamp(1.375rem, 1.8vw, 1.65rem); letter-spacing: -.035em; font-weight: 875; }
-  .features p { @apply mt-2.5 leading-relaxed text-muted; letter-spacing: -.012em; }
   .guide {
     @apply relative my-20 grid items-center gap-10 md:my-28 md:grid-cols-2;
   }
@@ -207,11 +204,9 @@
 @media (min-width: 48rem) and (max-width: 63.999rem) {
   html { --gutter: 5vw; }
   .hero h1 { font-size: 8.5vw; }
-  .art img { width: 72vw; left: 77%; }
+  .art img { width: max(72vw, 46rem); left: 76%; }
   .intro { max-width: 48vw; }
   .actions .button { padding-inline: 1.125rem; font-size: 1rem; }
-  .features article { padding: 1.25rem; }
-  .features p { font-size: .9375rem; }
 }
 @media (max-width: 47.999rem) {
   html { --header: 5rem; --gutter: 6vw; }
@@ -225,9 +220,6 @@
   .hero h1 { font-size: clamp(3rem, 15vw, 5.75rem); line-height: 1.01; }
   .intro { margin-block: 1.25rem 1.625rem; font-size: 1.0625rem; }
   .button { font-size: 1rem; border-radius: 1rem; }
-  .features article { display: flex; padding: 1.375rem 1.25rem; gap: 1rem; border-radius: 1.375rem; }
-  .feature-icon { width: 1.875rem; height: 1.875rem; margin: 0; }
-  .features p { margin-top: .5rem; font-size: .9375rem; }
   .steps { margin-inline: auto; width: 100%; }
 }
 @media (max-width: 36rem) {
@@ -298,16 +290,12 @@
 [data-theme="light"] .wordmark img { filter: brightness(0) saturate(100%) invert(25%) sepia(43%) saturate(1299%) hue-rotate(111deg) brightness(89%); }
 [data-theme="light"] .page-intro::before { opacity: .46; }
 @media (min-width: 48rem) {
-  /* Frame just the ball from the original court on the pale desktop background. */
-  [data-theme="light"] .art {
-    mask-image: none;
-    filter: drop-shadow(-1.5rem 2rem 1.75rem #07392430);
+  /* Fade the whole court into the page, keeping the ball and lines together. */
+  [data-theme="light"] .art::after {
+    background:
+      linear-gradient(180deg, #f0f7f2 3%, #f0f7f2d9 10%, transparent 28%),
+      linear-gradient(98deg, #f0f7f2 32%, #f0f7f2f7 45%, transparent 60%);
   }
-  [data-theme="light"] .art img {
-    clip-path: circle(19.65% at 64.7% 38.6%);
-    mask-image: none;
-  }
-  [data-theme="light"] .art::after { background: none; }
   .hero h1:lang(fr) { font-size: clamp(3.2rem, 6.75vw, 6.55rem); }
   .hero h1:lang(es), .hero h1:lang(de) { font-size: min(7.5vw, 7.2rem); }
   .page-intro h1:lang(fr), .page-intro h1:lang(es) { max-width: 66%; }

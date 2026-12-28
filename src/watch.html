@@ -1,0 +1,21 @@
+<div class="wrist">
+          <div class="strap"></div>
+          <div class="case">
+            <div class="face" data-left="{{serveLeft}}" data-right="{{serveRight}}" data-game="{{game}}" data-advantage="{{advantage}}" data-ad="{{ad}}" data-deuce="{{deuce}}">
+              <div class="phase">{{firstGame}}</div>
+              <div class="teams">
+                <button aria-label="{{pointUs}}">
+                  <span class="team">{{us}}</span><b>30</b>
+                  <span class="games"><img alt="" src="{{root}}assets/ball.svg" width="16" height="16">{{games}} <span>0</span></span>
+                </button>
+                <button aria-label="{{pointThem}}">
+                  <span class="team">{{them}}</span><b>15</b>
+                  <span class="games">{{games}} <span>0</span></span>
+                </button>
+              </div>
+              <div class="instruction">{{serveLeft}}</div>
+              <button class="undo"><svg class="undo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg> {{undo}}</button>
+              <span class="sr-only" role="status"></span>
+            </div>
+          </div>
+        </div>

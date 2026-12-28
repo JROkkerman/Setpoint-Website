@@ -27,6 +27,7 @@
     </a>
     <nav class="navigation" aria-label="Hauptnavigation">
       <a href="./" aria-current="page">Überblick</a>
+      <a href="./#devices">Geräte</a>
       <a href="./#how-to-play">Spielanleitung</a>
       <a href="./privacy/">Datenschutz</a>
       <a class="support-link" href="./support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
@@ -52,6 +53,7 @@
         <summary aria-label="Menü"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
         <nav class="choices" aria-label="Hauptnavigation">
           <a href="./" aria-current="page">Überblick</a>
+      <a href="./#devices">Geräte</a>
       <a href="./#how-to-play">Spielanleitung</a>
       <a href="./privacy/">Datenschutz</a>
       <a class="support-link" href="./support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
@@ -66,7 +68,7 @@
       </div>
       <div class="wrap">
         <h1 id="headline">Jeder Punkt.<br><span class="text-ball">Synchron.</span></h1>
-        <p class="intro text-soft">Zähle beim Tennis und Padel auf dem iPhone und der Apple Watch mit. Spiele offline oder teile den Spielstand mit anderen in der Nähe.</p>
+        <p class="intro text-soft">Zähle beim Tennis und Padel auf iPhone, Apple Watch und iPhone Duo mit. Spiele offline oder teile den Spielstand mit anderen in der Nähe.</p>
         <div class="actions flex flex-wrap gap-3 sm:gap-4">
           <a class="button primary" href="#how-to-play"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5.2 4.1c0-1.7 1.5-2.5 2.9-1.7l13 7.9c1.3.8 1.3 2.6 0 3.4l-13 7.9c-1.4.8-2.9 0-2.9-1.7Z"/></svg>Spielanleitung</a>
           <a class="button secondary" href="./privacy/"><svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4c3 2 5.7 2.8 8 3.2v5.3c0 4.6-2.9 8.5-8 10.7C6.9 19.4 4 15.5 4 10.9V5.6c2.3-.4 5-1.2 8-3.2Z"/><path d="m8.7 11.6 2.2 2.2 4.5-4.6"/></svg>Datenschutz</a>
@@ -74,29 +76,106 @@
       </div>
     </section>
 
-    <section aria-label="Funktionen von Setpoint" class="wrap features grid gap-4 md:grid-cols-3 lg:gap-5">
-      <article>
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M7.5 5.4 8 2.7a1 1 0 0 1 1-.8h6a1 1 0 0 1 1 .8l.5 2.7m0 13.2-.5 2.7a1 1 0 0 1-1 .8H9a1 1 0 0 1-1-.8l-.5-2.7M20.5 9v2M12 8.5v3.7l2.2 1.3"/></svg>
-        <div>
-          <h2>Zählen am Handgelenk</h2>
-          <p>Tippe einmal auf die Apple Watch, um einen Punkt zu zählen. Du siehst sofort, wer als Nächstes aufschlägt.</p>
+    <section id="devices" aria-label="Funktionen von Setpoint" class="wrap grid gap-5 md:grid-cols-3">
+      <article class="device" data-device="phone">
+        <h2>iPhone</h2>
+        <div class="visual" aria-hidden="true">
+          <div class="frame phone back"><img src="../assets/screens/de-dark-stats.png" data-preview="stats" width="504" height="1096" alt=""></div>
+          <div class="frame phone"><img src="../assets/screens/de-dark-score.png" data-preview="score" width="504" height="1096" alt=""></div>
         </div>
+        <p>Lege die Regeln fest, teile den Spielstand live per Bluetooth und vergleiche deine Ergebnisse für jeden Gegner.</p>
+        <button hidden class="explore" aria-haspopup="dialog">iPhone entdecken <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <template>
+          <div data-screen="score"><h3>Wer schlägt auf?</h3><p>Die gestrichelte Linie verbindet Aufschläger und Rückschläger. Tippe nach jedem Ballwechsel auf die Gewinnerseite. Im geteilten Match können alle Punkte korrigieren.</p></div>
+          <div data-screen="setup"><h3>Match einrichten</h3><p>Wähle Tennis oder Padel, Einzel oder Doppel und den ersten Aufschlag. Mit einem sechsstelligen Code können andere in der Nähe beitreten.</p></div>
+          <div data-screen="stats"><h3>Matchstatistik</h3><p>Vergleiche Aufschlagpunkte, verwandelte Breakbälle und die längste Punkteserie. Sieh nach, wie lange jeder Satz dauerte.</p></div>
+          <div data-screen="history"><h3>Matchverlauf</h3><p>Blättere durch deine letzten 30 Matches. Wähle ein Ergebnis für Details oder starte eine Revanche.</p></div>
+          <div data-screen="trends"><h3>Trends</h3><p>Sieh dir deine Siegquote an und verfolge den Anteil gewonnener Punkte in deinen letzten zehn Matches.</p></div>
+          <div data-screen="rivals"><h3>Direktvergleich</h3><p>Filtere nach Sportart und Spielform und vergleiche Siege und Niederlagen pro Gegner. Im Doppel zählt das Teamergebnis.</p></div>
+          <div data-screen="share"><h3>Ergebnis teilen</h3><p>Prüfe vor dem Teilen die Ergebnisgrafik mit Namen, Endstand, gewonnenen Punkten und Spieldauer.</p></div>
+        </template>
       </article>
-      <article>
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8M7.6 7.6a6.2 6.2 0 0 0 0 8.8m8.8-8.8a6.2 6.2 0 0 1 0 8.8M12 12v9"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>
-        <div>
-          <h2>Gemeinsam spielen</h2>
-          <p>Teile den Spielstand live per Bluetooth. Alle im Match können Punkte eintragen oder zurücknehmen.</p>
-        </div>
+      <article class="device" data-device="watch">
+        <h2>Apple Watch</h2>
+        <div class="visual" aria-hidden="true" inert><div class="wrist">
+          <div class="strap"></div>
+          <div class="case">
+            <div class="face" data-left="Links aufschlagen" data-right="Rechts aufschlagen" data-game="Spiel" data-advantage="Vorteil" data-ad="V" data-deuce="Einstand">
+              <div class="phase">Satz 1 · Spiel 1</div>
+              <div class="teams">
+                <button aria-label="Punkt für uns">
+                  <span class="team">Wir</span><b>30</b>
+                  <span class="games"><img alt="" src="../assets/ball.svg" width="16" height="16">Spiele <span>0</span></span>
+                </button>
+                <button aria-label="Punkt für sie">
+                  <span class="team">Sie</span><b>15</b>
+                  <span class="games">Spiele <span>0</span></span>
+                </button>
+              </div>
+              <div class="instruction">Links aufschlagen</div>
+              <button class="undo"><svg class="undo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg> Rückgängig</button>
+              <span class="sr-only" role="status"></span>
+            </div>
+          </div>
+        </div></div>
+        <p>Zähle Punkte per Tipp, nimm sie zurück, sieh die Aufschlagseite und zeichne ein Training mit Apple Health auf.</p>
+        <button hidden class="explore" aria-haspopup="dialog">Punkte zählen <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <template>
+          <div data-screen="watch"><h3>Spiele ein Aufschlagspiel</h3><p>Tippe auf der Uhr auf eine Seite, um einen Punkt zu vergeben. Die Aufschlagseite wechselt nach jedem Ballwechsel. Nimm einen Punkt zurück oder spiele bis zum Einstand.</p></div>
+        </template>
       </article>
-      <article>
-        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><rect x="2.3" y="12" width="5" height="9.2" rx="1.6"/><rect x="9.5" y="7.5" width="5" height="13.7" rx="1.6"/><rect x="16.7" y="2.8" width="5" height="18.4" rx="1.6"/></g></svg>
-        <div>
-          <h2>Deine Fortschritte</h2>
-          <p>Sieh dir deine letzten 30 Ergebnisse und deine Bilanz gegen einzelne Gegner an.</p>
+      <article class="device" data-device="duo">
+        <h2>iPhone Duo</h2>
+        <div class="visual" aria-hidden="true">
+          <div class="frame duo"><img src="../assets/screens/de-dark-duo.png" data-preview="duo" width="1522" height="1071" alt=""></div>
         </div>
+        <p>Aufgeklappt siehst du Spielstand und Platz nebeneinander. Zähle zugeklappt mit einer Hand oder stelle das Duo auf.</p>
+        <button hidden class="explore" aria-haspopup="dialog">Alle drei Ansichten <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <template>
+          <div data-screen="duo"><h3>Nebeneinander</h3><p>Klappe das Duo ganz auf. Zähle links die Punkte und sieh rechts auf dem Platz, wo alle vier Spieler stehen.</p></div>
+          <div data-screen="outer"><h3>Auf dem Außendisplay</h3><p>Lass das Duo zugeklappt. Der Spielstand steht über dem Platz und beide Punkttasten sind mit dem Daumen erreichbar.</p></div>
+          <div data-screen="tabletop"><h3>Tischmodus</h3><p>Stelle das Duo halb geöffnet auf eine Bank. Oben bleibt der Spielstand sichtbar, unten siehst du den Platz und die Punkttasten.</p></div>
+        </template>
       </article>
     </section>
+
+    <dialog aria-labelledby="device-title" class="tour">
+      <button class="round dismiss" aria-label="Schließen" autofocus><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <div class="stage">
+        <div class="frame" hidden><img alt=""></div>
+        <div class="wrist">
+          <div class="strap"></div>
+          <div class="case">
+            <div class="face" data-left="Links aufschlagen" data-right="Rechts aufschlagen" data-game="Spiel" data-advantage="Vorteil" data-ad="V" data-deuce="Einstand">
+              <div class="phase">Satz 1 · Spiel 1</div>
+              <div class="teams">
+                <button aria-label="Punkt für uns">
+                  <span class="team">Wir</span><b>30</b>
+                  <span class="games"><img alt="" src="../assets/ball.svg" width="16" height="16">Spiele <span>0</span></span>
+                </button>
+                <button aria-label="Punkt für sie">
+                  <span class="team">Sie</span><b>15</b>
+                  <span class="games">Spiele <span>0</span></span>
+                </button>
+              </div>
+              <div class="instruction">Links aufschlagen</div>
+              <button class="undo"><svg class="undo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg> Rückgängig</button>
+              <span class="sr-only" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="description">
+        <h2 id="device-title"></h2>
+        <div aria-live="polite" aria-atomic="true" class="slide"></div>
+        <div class="controls">
+          <button class="round previous" aria-label="Vorherige Ansicht"><svg class="size-5 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <span class="counter"></span>
+          <button class="round next" aria-label="Nächste Ansicht"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <button class="restart" hidden><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg> Neu starten</button>
+      </div>
+    </dialog>
 
     <section class="wrap guide" id="how-to-play" aria-labelledby="guide-title">
       <div class="steps">
