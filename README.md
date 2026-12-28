@@ -1,26 +1,32 @@
 # Setpoint
 
-The website for the Setpoint tennis and padel scoring app. GitHub Pages serves the files directly from the root of `main`.
+The [Setpoint website](https://jrokkerman.github.io/Setpoint-Website/) is served directly from the root of `main` on GitHub Pages.
 
 ## App Store Connect
 
-| Field | Public URL |
-| --- | --- |
-| Marketing URL | https://jrokkerman.github.io/Setpoint-Website/ |
-| Privacy Policy URL | https://jrokkerman.github.io/Setpoint-Website/privacy/ |
-| Support URL | https://jrokkerman.github.io/Setpoint-Website/support/ |
+| Language | Marketing URL | Privacy Policy URL | Support URL |
+| --- | --- | --- | --- |
+| English | [Home](https://jrokkerman.github.io/Setpoint-Website/) | [Privacy](https://jrokkerman.github.io/Setpoint-Website/privacy/) | [Support](https://jrokkerman.github.io/Setpoint-Website/support/) |
+| Nederlands | [Home](https://jrokkerman.github.io/Setpoint-Website/nl/) | [Privacy](https://jrokkerman.github.io/Setpoint-Website/nl/privacy/) | [Support](https://jrokkerman.github.io/Setpoint-Website/nl/support/) |
+| Deutsch | [Home](https://jrokkerman.github.io/Setpoint-Website/de/) | [Privacy](https://jrokkerman.github.io/Setpoint-Website/de/privacy/) | [Support](https://jrokkerman.github.io/Setpoint-Website/de/support/) |
+| Français | [Home](https://jrokkerman.github.io/Setpoint-Website/fr/) | [Privacy](https://jrokkerman.github.io/Setpoint-Website/fr/privacy/) | [Support](https://jrokkerman.github.io/Setpoint-Website/fr/support/) |
+| Español | [Home](https://jrokkerman.github.io/Setpoint-Website/es/) | [Privacy](https://jrokkerman.github.io/Setpoint-Website/es/privacy/) | [Support](https://jrokkerman.github.io/Setpoint-Website/es/support/) |
 
-## Preview locally
+The original URLs use the saved language or the first supported language in the browser’s preference list, with English as the fallback. Translated paths open the specified language directly. The header offers a language menu and a light/dark toggle. Dark is the initial theme, as in the app. Explicit choices are stored locally under `setpoint.language` and `setpoint.theme`. Without JavaScript, the static pages and language links still work.
 
-From the repository folder, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local website](http://127.0.0.1:8000/). The compiled stylesheet is tracked in Git.
+## Preview
+
+From the repository folder, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local website](http://127.0.0.1:8000/). The generated HTML and compiled Tailwind stylesheet are tracked in Git.
 
 ## Update the site
 
-- Edit `index.html`, `privacy/index.html` or `support/index.html` directly. Keep contact details on both the support and privacy pages in sync.
-- Review the published policy against the in-app text and shipping data flows with each release. The footer links to [Apple’s standard license](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/).
-- Styles live in `src/site.css`. If you change styles or Tailwind classes, use Node.js 22 or later and run `npm ci`, then `npm run build`. Use `npm run dev` to watch for CSS changes while editing.
-- Commit the updated files, including `assets/site.css` when it changes, and push to `main`. Keep paths relative so the site works under `/Setpoint-Website/`.
+1. Edit the text in `src/locales/{en,nl,de,fr,es}.json`. Use `**label**` to highlight app controls. In the privacy section, keep the `{email}` placeholder and square brackets around the GitHub link text.
+2. Edit the shared HTML templates in `src/` and styles in `src/site.css`. Running the build replaces the generated HTML files.
+3. With Node.js 22 or later, run `npm ci` and `npm run build`. The build checks translation keys and screenshots, generates all 15 pages and compiles CSS. For text-only updates, `node src/build.mjs` works without npm dependencies.
+4. Preview each language in both themes. Commit the sources and generated files together and push to `main` to publish.
+
+Review the published policy against the in-app text and shipping data flows with each release. The footer links to [Apple’s standard license](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/).
 
 ## Assets
 
-The court artwork, app icon and screenshots are from Setpoint. The site serves [Nunito](assets/nunito-LICENSE.txt) and [Tailwind CSS](assets/tailwind-LICENSE.txt) locally. The small guide script keeps each selected step in view on phones. Navigation and policy content work without JavaScript.
+The court artwork, app icon and localized screenshots are from Setpoint. The guide uses simulator screenshots in `assets/screens/{language}-{theme}-{step}.png`. Steps are `setup`, `score` and `trends`. The website serves [Nunito](assets/nunito-LICENSE.txt) and [Tailwind CSS](assets/tailwind-LICENSE.txt) locally.

@@ -6,26 +6,58 @@
   <title>Support — Setpoint</title>
   <meta name="description" content="Get help with Setpoint on iPhone and Apple Watch, from joining a match to correcting a score. Contact the developer for support.">
   <meta name="theme-color" content="#061311">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" hreflang="en" href="../support/">
+  <link rel="alternate" hreflang="nl" href="../nl/support/">
+  <link rel="alternate" hreflang="de" href="../de/support/">
+  <link rel="alternate" hreflang="fr" href="../fr/support/">
+  <link rel="alternate" hreflang="es" href="../es/support/">
   <link rel="icon" href="../assets/ball.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/app-icon.png">
   <link rel="preload" href="../assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/preferences.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+
 </head>
-<body class="bg-pine text-white antialiased">
+<body class="bg-pine text-ink antialiased support">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap flex items-center justify-between gap-3">
     <a class="wordmark" href="../" aria-label="Setpoint home">
       <img src="../assets/ball.svg" width="32" height="32" alt="">Setpoint
     </a>
-    <nav aria-label="Main" class="flex items-center gap-5 md:gap-9 lg:gap-11">
-      <a class="hidden md:block" href="../">Overview</a>
-      <a class="hidden md:block" href="../#how-to-play">How to play</a>
+    <nav class="navigation" aria-label="Main">
+      <a href="../">Overview</a>
+      <a href="../#how-to-play">How to play</a>
       <a href="../privacy/">Privacy</a>
-      <a class="support-link" href="../support/" aria-current="page">
-        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support
-      </a>
+      <a class="support-link" href="../support/" aria-current="page"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
     </nav>
+    <div class="tools">
+      <details class="picker languages">
+        <summary aria-label="Language · English" title="Language">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>EN
+        </summary>
+        <div class="choices">
+          <a href="../support/" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="../nl/support/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="../de/support/" hreflang="de" lang="de">Deutsch</a>
+          <a href="../fr/support/" hreflang="fr" lang="fr">Français</a>
+          <a href="../es/support/" hreflang="es" lang="es">Español</a>
+        </div>
+      </details>
+      <button type="button" class="theme" hidden data-dark="Switch to dark mode" data-light="Switch to light mode">
+        <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
+      </button>
+      <details class="picker compact">
+        <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
+        <nav class="choices" aria-label="Main">
+          <a href="../">Overview</a>
+      <a href="../#how-to-play">How to play</a>
+      <a href="../privacy/">Privacy</a>
+      <a class="support-link" href="../support/" aria-current="page"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="main">
     <div class="page-intro wrap">
@@ -79,7 +111,7 @@
       </section>
     </div>
   </main>
-  <footer class="wrap flex flex-col gap-5 border-t border-white/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
+  <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="../">
       <img src="../assets/ball.svg" width="20" height="20" alt="">© 2026 Setpoint
     </a>

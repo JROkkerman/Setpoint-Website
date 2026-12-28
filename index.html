@@ -6,27 +6,58 @@
   <title>Setpoint — Tennis and padel scoring for iPhone and Apple Watch</title>
   <meta name="description" content="Keep score on your iPhone or Apple Watch, share a match with nearby players over Bluetooth, and see your tennis and padel results. No account required.">
   <meta name="theme-color" content="#061311">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="nl" href="./nl/">
+  <link rel="alternate" hreflang="de" href="./de/">
+  <link rel="alternate" hreflang="fr" href="./fr/">
+  <link rel="alternate" hreflang="es" href="./es/">
   <link rel="icon" href="./assets/ball.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/app-icon.png">
   <link rel="preload" href="./assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./assets/preferences.js"></script>
   <link rel="stylesheet" href="./assets/site.css">
   <script defer src="./assets/guide.js"></script>
 </head>
-<body class="bg-pine text-white antialiased">
+<body class="bg-pine text-ink antialiased home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap flex items-center justify-between gap-3">
     <a class="wordmark" href="./" aria-label="Setpoint home">
       <img src="./assets/ball.svg" width="32" height="32" alt="">Setpoint
     </a>
-    <nav aria-label="Main" class="flex items-center gap-5 md:gap-9 lg:gap-11">
-      <a class="hidden md:block" href="./" aria-current="page">Overview</a>
-      <a class="hidden md:block" href="./#how-to-play">How to play</a>
+    <nav class="navigation" aria-label="Main">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="./#how-to-play">How to play</a>
       <a href="./privacy/">Privacy</a>
-      <a class="support-link" href="./support/">
-        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support
-      </a>
+      <a class="support-link" href="./support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
     </nav>
+    <div class="tools">
+      <details class="picker languages">
+        <summary aria-label="Language · English" title="Language">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>EN
+        </summary>
+        <div class="choices">
+          <a href="./" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="./nl/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="./de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="./fr/" hreflang="fr" lang="fr">Français</a>
+          <a href="./es/" hreflang="es" lang="es">Español</a>
+        </div>
+      </details>
+      <button type="button" class="theme" hidden data-dark="Switch to dark mode" data-light="Switch to light mode">
+        <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
+      </button>
+      <details class="picker compact">
+        <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
+        <nav class="choices" aria-label="Main">
+          <a href="./" aria-current="page">Overview</a>
+      <a href="./#how-to-play">How to play</a>
+      <a href="./privacy/">Privacy</a>
+      <a class="support-link" href="./support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="headline">
@@ -35,7 +66,7 @@
       </div>
       <div class="wrap">
         <h1 id="headline">Every point.<br><span class="text-ball">In sync.</span></h1>
-        <p class="intro text-soft">Tennis and padel scoring for iPhone and Apple&nbsp;Watch. Play offline or sync with nearby players.</p>
+        <p class="intro text-soft">Tennis and padel scoring for iPhone and Apple Watch. Play offline or sync with nearby players.</p>
         <div class="actions flex flex-wrap gap-3 sm:gap-4">
           <a class="button primary" href="#how-to-play"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5.2 4.1c0-1.7 1.5-2.5 2.9-1.7l13 7.9c1.3.8 1.3 2.6 0 3.4l-13 7.9c-1.4.8-2.9 0-2.9-1.7Z"/></svg>How to play</a>
           <a class="button secondary" href="./privacy/"><svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4c3 2 5.7 2.8 8 3.2v5.3c0 4.6-2.9 8.5-8 10.7C6.9 19.4 4 15.5 4 10.9V5.6c2.3-.4 5-1.2 8-3.2Z"/><path d="m8.7 11.6 2.2 2.2 4.5-4.6"/></svg>Privacy policy</a>
@@ -74,25 +105,25 @@
           <summary><span>1</span>Set up your match</summary>
           <p>Tap <strong>New match</strong> on iPhone. Choose tennis or padel, then singles, doubles or mixed doubles. Enter the names, pick the first server and tap <strong>Start match</strong>.</p>
           <p>Playing together? Turn on <strong>Share via Bluetooth</strong>. Nearby players can tap <strong>Join with code</strong> and enter your six digits. Compare the join numbers before tapping <strong>Allow</strong>.</p>
-          <img src="./assets/Setup.png" alt="The New match screen with tennis doubles selected" width="400" height="869" fetchpriority="low">
+          <img src="./assets/screens/en-dark-setup.png" data-preview="setup" alt="The New match screen with tennis doubles selected" width="504" height="1096" fetchpriority="low">
         </details>
         <details name="guide">
           <summary><span>2</span>Score each rally</summary>
           <p>Tap the side that won the rally on your iPhone or Watch. The ring marks your position on the court. The dashed line connects the server and receiver.</p>
           <p>For a correction, tap <strong>Undo</strong> and enter the point again. On your Watch, swipe left to see the court and again for statistics.</p>
-          <img src="./assets/Score.png" alt="A doubles match at 30–15 with a line from server to receiver" width="400" height="869" loading="lazy">
+          <img src="./assets/screens/en-dark-score.png" data-preview="score" alt="A doubles match at 30–15 with a line from server to receiver" width="504" height="1096" loading="lazy">
         </details>
         <details name="guide">
           <summary><span>3</span>Review your results</summary>
           <p>Tap <strong>Save &amp; close</strong> after the match. Open <strong>Match history</strong> with the clock icon to see the result, share a scorecard or start a rematch.</p>
           <p>Choose <strong>Trends</strong> to see your recent form or <strong>Head-to-head</strong> to compare results against an opponent.</p>
-          <img src="./assets/Performance.png" alt="Sample win rate and a chart of points won in the last ten matches" width="400" height="869" loading="lazy">
+          <img src="./assets/screens/en-dark-trends.png" data-preview="trends" alt="Sample win rate and a chart of points won in the last ten matches" width="504" height="1096" loading="lazy">
         </details>
         <a class="text-link mt-7" href="./support/">More help with Setpoint <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
     </section>
   </main>
-  <footer class="wrap flex flex-col gap-5 border-t border-white/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
+  <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="./assets/ball.svg" width="20" height="20" alt="">© 2026 Setpoint
     </a>

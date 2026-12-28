@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutz — Setpoint</title>
+  <meta name="description" content="Erfahre, wo Setpoint deine Matchdaten speichert, wie Bluetooth und Apple Health funktionieren und wie du deine Daten verwaltest oder löschst.">
+  <meta name="theme-color" content="#061311">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" hreflang="en" href="../../privacy/">
+  <link rel="alternate" hreflang="nl" href="../../nl/privacy/">
+  <link rel="alternate" hreflang="de" href="../../de/privacy/">
+  <link rel="alternate" hreflang="fr" href="../../fr/privacy/">
+  <link rel="alternate" hreflang="es" href="../../es/privacy/">
+  <link rel="icon" href="../../assets/ball.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/app-icon.png">
+  <link rel="preload" href="../../assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../../assets/preferences.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body class="bg-pine text-ink antialiased privacy">
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="wrap flex items-center justify-between gap-3">
+    <a class="wordmark" href="../" aria-label="Setpoint-Startseite">
+      <img src="../../assets/ball.svg" width="32" height="32" alt="">Setpoint
+    </a>
+    <nav class="navigation" aria-label="Hauptnavigation">
+      <a href="../">Überblick</a>
+      <a href="../#how-to-play">Spielanleitung</a>
+      <a href="../privacy/" aria-current="page">Datenschutz</a>
+      <a class="support-link" href="../support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
+    </nav>
+    <div class="tools">
+      <details class="picker languages">
+        <summary aria-label="Sprache · Deutsch" title="Sprache">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>DE
+        </summary>
+        <div class="choices">
+          <a href="../../privacy/" hreflang="en" lang="en">English</a>
+          <a href="../../nl/privacy/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="../../de/privacy/" hreflang="de" lang="de" aria-current="true">Deutsch</a>
+          <a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../es/privacy/" hreflang="es" lang="es">Español</a>
+        </div>
+      </details>
+      <button type="button" class="theme" hidden data-dark="Zum dunklen Modus wechseln" data-light="Zum hellen Modus wechseln">
+        <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
+      </button>
+      <details class="picker compact">
+        <summary aria-label="Menü"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
+        <nav class="choices" aria-label="Hauptnavigation">
+          <a href="../">Überblick</a>
+      <a href="../#how-to-play">Spielanleitung</a>
+      <a href="../privacy/" aria-current="page">Datenschutz</a>
+      <a class="support-link" href="../support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Support</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-intro wrap">
+      <h1>Datenschutz<span class="text-ball">.</span></h1>
+      <p>Zuletzt aktualisiert am <time datetime="2026-12-28">28. Dezember 2026</time></p>
+    </div>
+
+    <div class="wrap page-grid">
+      <nav class="contents hidden lg:grid" aria-label="Abschnitte zum Datenschutz">
+        <h2>Auf dieser Seite</h2>
+        <a href="#devices">Auf deinen Geräten</a>
+        <a href="#nearby">Gemeinsam spielen</a>
+        <a href="#sharing">Spielstände teilen</a>
+        <a href="#health">Apple Health</a>
+        <a href="#controls">Deine Daten verwalten</a>
+        <a href="#website">Diese Website</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+
+      <article class="policy">
+        <p class="lead">Setpoint funktioniert ohne Konto und Internetverbindung. Wir betreiben keine Server für die App, erfassen keine Spielstände und zeigen keine Werbung. Wir verwenden weder Analysedienste noch Tracking.</p>
+        <h2 id="devices">Auf deinen Geräten</h2>
+        <p>Dein iPhone speichert deine Einstellungen, Spielerprofile, das laufende Match und bis zu 30 Ergebnisse. Damit kannst du ein Match fortsetzen, Statistiken abrufen und eine Revanche einrichten. Gerätebackups können diese Daten enthalten.</p>
+        <p>Deine gekoppelte Apple Watch und dein iPhone tauschen Matchdaten, Einstellungen und Verbindungsinformationen aus, um den Spielstand abzugleichen. Das iPhone speichert die App-Versionen und den letzten Verbindungsstatus.</p>
+        <h2 id="nearby">Gemeinsam spielen</h2>
+        <p>Wenn du ein Match per Bluetooth teilst, können Personen in der Nähe mit dem Matchcode um Teilnahme bitten. Vergleicht die Nummern auf beiden Geräten, bevor du jemanden zulässt. Zugelassene Personen erhalten die Namen der Mitspielenden, die Spielstände und die Zeitangaben. Deine gespeicherte Spielerliste bleibt auf dem iPhone.</p>
+        <p>Beende die Freigabe, um keine weiteren Live-Aktualisierungen zu senden. Andere Teilnehmer können bereits erhaltene Informationen behalten.</p>
+        <h2 id="sharing">Spielstände teilen</h2>
+        <p>Live-Aktivitäten können den Spielstand auf dem Sperrbildschirm und in der Dynamic Island anzeigen. Spielernamen und Gesundheitsdaten bleiben ausgeblendet. Wenn du die Ansagen aktivierst, hörst du den Spielstand über ein verbundenes Audiogerät.</p>
+        <p>Wenn du ein Ergebnis teilst, kann das Bild Spielernamen, Spielstände, Punkte und Zeitangaben enthalten. Du bestimmst das Ziel. Die ausgewählten Personen und Apps können eine Kopie behalten.</p>
+        <h2 id="health">Apple Health</h2>
+        <p>Du kannst ohne Zugriff auf Health mitzählen. Wenn du auf der Apple Watch ein Training startest und den Zugriff erlaubst, liest Setpoint Herzfrequenz und Aktivitätsenergie aus, um sie während des Spiels anzuzeigen. Setpoint kann das Training und die Aktivitätsenergie in Health speichern.</p>
+        <p>Gesundheitsmesswerte bleiben auf deiner Watch und in Apple Health. Setpoint übernimmt sie weder in den Matchverlauf noch in die Bluetooth-Freigabe, die Verbindungsinformationen oder die Live-Aktivitäten.</p>
+        <h2 id="controls">Deine Daten verwalten</h2>
+        <ul>
+          <li>Wähle im Matchverlauf <strong>Verlauf löschen</strong>, um gespeicherte Ergebnisse und Wiederherstellungskopien von diesem iPhone zu entfernen.</li>
+          <li>Entferne Profile separat unter <strong>Gespeicherte Spieler</strong>. Wenn du ein Profil löschst, bleibt der Name in früheren Ergebnissen erhalten.</li>
+          <li>Verwalte den Bluetooth-Zugriff für Setpoint in den iPhone-Einstellungen unter <strong>Datenschutz &amp; Sicherheit</strong>. Unter <strong>Watch &amp; Live-Score</strong> in Setpoint kannst du Live-Aktivitäten ausschalten.</li>
+          <li>In der App <strong>Health</strong> kannst du die Zugriffsrechte von Setpoint ändern oder gespeicherte Trainings löschen. Beim Löschen des Matchverlaufs bleiben Trainings in Health erhalten.</li>
+        </ul>
+        <h2 id="website">Diese Website</h2>
+        <p>GitHub Pages hostet diese Website. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub protokolliert die IP-Adressen der Besucher aus Sicherheitsgründen</a>. Wir verwenden keine Analysetools, Werbe-Cookies oder Tracking-Skripte.</p>
+        <p>Dein Browser speichert deine Sprach- und Anzeigeeinstellungen auf diesem Gerät für den nächsten Besuch. Lösche die Daten dieser Website in deinem Browser, um die Einstellungen zu entfernen.</p>
+        <h2 id="contact">Kontakt</h2>
+        <p>Schreib bei Fragen oder Anliegen zum Datenschutz an <a href="mailto:jarikokkerman@hotmail.nl?subject=Setpoint%20%E2%80%93%20Datenschutz">jarikokkerman@hotmail.nl</a>. Wir erhalten deine E-Mail-Adresse und deine Angaben, um dir zu antworten. Du kannst uns bitten, den Schriftwechsel zu löschen.</p>
+        <p>Wir können die Matches auf deinem Gerät weder einsehen noch löschen. Lass Spielernamen und Gesundheitsdaten in deiner E-Mail bitte weg.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <a class="inline-flex items-center gap-2 font-semibold" href="../">
+      <img src="../../assets/ball.svg" width="20" height="20" alt="">© 2026 Setpoint
+    </a>
+    <nav aria-label="Fußzeile" class="flex flex-wrap gap-x-6 gap-y-3">
+      <a href="../#how-to-play">Spielanleitung</a>
+      <a href="../privacy/">Datenschutz</a>
+      <a href="../support/">Support</a>
+      <a class="inline-flex items-center gap-1" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Nutzungsbedingungen <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </footer>
+</body>
+</html>

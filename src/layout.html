@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#061311">
+  <meta name="color-scheme" content="dark light">
+  {{alternates}}
+  <link rel="icon" href="{{root}}assets/ball.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{root}}assets/app-icon.png">
+  <link rel="preload" href="{{root}}assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="{{root}}assets/preferences.js"></script>
+  <link rel="stylesheet" href="{{root}}assets/site.css">
+  {{guideScript}}
+</head>
+<body class="bg-pine text-ink antialiased {{page}}">
+  <a class="skip" href="#main">{{skip}}</a>
+  <header class="wrap flex items-center justify-between gap-3">
+    <a class="wordmark" href="{{base}}" aria-label="{{homeLabel}}">
+      <img src="{{root}}assets/ball.svg" width="32" height="32" alt="">Setpoint
+    </a>
+    <nav class="navigation" aria-label="{{main}}">
+      {{links}}
+    </nav>
+    <div class="tools">
+      <details class="picker languages">
+        <summary aria-label="{{language}} · {{native}}" title="{{language}}">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>{{code}}
+        </summary>
+        <div class="choices">
+          {{languages}}
+        </div>
+      </details>
+      <button type="button" class="theme" hidden data-dark="{{dark}}" data-light="{{light}}">
+        <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
+      </button>
+      <details class="picker compact">
+        <summary aria-label="{{menu}}"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
+        <nav class="choices" aria-label="{{main}}">
+          {{links}}
+        </nav>
+      </details>
+    </div>
+  </header>
+  {{content}}
+  <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <a class="inline-flex items-center gap-2 font-semibold" href="{{base}}">
+      <img src="{{root}}assets/ball.svg" width="20" height="20" alt="">© 2026 Setpoint
+    </a>
+    <nav aria-label="{{footer}}" class="flex flex-wrap gap-x-6 gap-y-3">
+      <a href="{{base}}#how-to-play">{{play}}</a>
+      <a href="{{base}}privacy/">{{policy}}</a>
+      <a href="{{base}}support/">{{support}}</a>
+      <a class="inline-flex items-center gap-1" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">{{terms}} <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </footer>
+</body>
+</html>

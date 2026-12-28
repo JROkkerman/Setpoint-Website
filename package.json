@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./src/site.css -o ./assets/site.css --minify",
-    "dev": "tailwindcss -i ./src/site.css -o ./assets/site.css --watch"
+    "build": "node src/build.mjs && tailwindcss -i ./src/site.css -o ./assets/site.css --minify",
+    "dev": "tailwindcss -i ./src/site.css -o ./assets/site.css --watch",
+    "build:pages": "node src/build.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.18",

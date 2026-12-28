@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setpoint — Marcador de tenis y pádel para iPhone y Apple Watch</title>
+  <meta name="description" content="Lleva el marcador en el iPhone o el Apple Watch, comparte un partido por Bluetooth y consulta tus resultados de tenis y pádel. Sin necesidad de crear una cuenta.">
+  <meta name="theme-color" content="#061311">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="nl" href="../nl/">
+  <link rel="alternate" hreflang="de" href="../de/">
+  <link rel="alternate" hreflang="fr" href="../fr/">
+  <link rel="alternate" hreflang="es" href="../es/">
+  <link rel="icon" href="../assets/ball.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/app-icon.png">
+  <link rel="preload" href="../assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/preferences.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/guide.js"></script>
+</head>
+<body class="bg-pine text-ink antialiased home">
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="wrap flex items-center justify-between gap-3">
+    <a class="wordmark" href="./" aria-label="Inicio de Setpoint">
+      <img src="../assets/ball.svg" width="32" height="32" alt="">Setpoint
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="./" aria-current="page">Inicio</a>
+      <a href="./#how-to-play">Cómo jugar</a>
+      <a href="./privacy/">Privacidad</a>
+      <a class="support-link" href="./support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Soporte</a>
+    </nav>
+    <div class="tools">
+      <details class="picker languages">
+        <summary aria-label="Idioma · Español" title="Idioma">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>ES
+        </summary>
+        <div class="choices">
+          <a href="../" hreflang="en" lang="en">English</a>
+          <a href="../nl/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="../de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="../fr/" hreflang="fr" lang="fr">Français</a>
+          <a href="../es/" hreflang="es" lang="es" aria-current="true">Español</a>
+        </div>
+      </details>
+      <button type="button" class="theme" hidden data-dark="Cambiar al modo oscuro" data-light="Cambiar al modo claro">
+        <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
+      </button>
+      <details class="picker compact">
+        <summary aria-label="Menú"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
+        <nav class="choices" aria-label="Navegación principal">
+          <a href="./" aria-current="page">Inicio</a>
+      <a href="./#how-to-play">Cómo jugar</a>
+      <a href="./privacy/">Privacidad</a>
+      <a class="support-link" href="./support/"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.5c0 2.6-2.8 2.5-2.8 4.1M12 17h.01"/></svg>Soporte</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="art" aria-hidden="true">
+        <img src="../assets/court.jpg" alt="" width="1320" height="1760" fetchpriority="high">
+      </div>
+      <div class="wrap">
+        <h1 id="headline">Cada punto.<br><span class="text-ball">En sintonía.</span></h1>
+        <p class="intro text-soft">Lleva el marcador de tenis y pádel en el iPhone y el Apple Watch. Juega sin conexión o comparte el marcador con jugadores cercanos.</p>
+        <div class="actions flex flex-wrap gap-3 sm:gap-4">
+          <a class="button primary" href="#how-to-play"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5.2 4.1c0-1.7 1.5-2.5 2.9-1.7l13 7.9c1.3.8 1.3 2.6 0 3.4l-13 7.9c-1.4.8-2.9 0-2.9-1.7Z"/></svg>Cómo jugar</a>
+          <a class="button secondary" href="./privacy/"><svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4c3 2 5.7 2.8 8 3.2v5.3c0 4.6-2.9 8.5-8 10.7C6.9 19.4 4 15.5 4 10.9V5.6c2.3-.4 5-1.2 8-3.2Z"/><path d="m8.7 11.6 2.2 2.2 4.5-4.6"/></svg>Política de privacidad</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Funciones de Setpoint" class="wrap features grid gap-4 md:grid-cols-3 lg:gap-5">
+      <article>
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M7.5 5.4 8 2.7a1 1 0 0 1 1-.8h6a1 1 0 0 1 1 .8l.5 2.7m0 13.2-.5 2.7a1 1 0 0 1-1 .8H9a1 1 0 0 1-1-.8l-.5-2.7M20.5 9v2M12 8.5v3.7l2.2 1.3"/></svg>
+        <div>
+          <h2>Puntúa desde la muñeca</h2>
+          <p>Con un toque en el Apple Watch sumas un punto. Mira de un vistazo a quién le toca sacar.</p>
+        </div>
+      </article>
+      <article>
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8M7.6 7.6a6.2 6.2 0 0 0 0 8.8m8.8-8.8a6.2 6.2 0 0 1 0 8.8M12 12v9"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>
+        <div>
+          <h2>Juega en compañía</h2>
+          <p>Comparte el marcador en directo por Bluetooth. Cualquier participante puede añadir o deshacer un punto.</p>
+        </div>
+      </article>
+      <article>
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><rect x="2.3" y="12" width="5" height="9.2" rx="1.6"/><rect x="9.5" y="7.5" width="5" height="13.7" rx="1.6"/><rect x="16.7" y="2.8" width="5" height="18.4" rx="1.6"/></g></svg>
+        <div>
+          <h2>Sigue tu progreso</h2>
+          <p>Consulta tus últimos 30 resultados y tu balance frente a cada rival.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap guide" id="how-to-play" aria-labelledby="guide-title">
+      <div class="steps">
+        <h2 id="guide-title">Cómo jugar<span class="text-ball">.</span></h2>
+        <details name="guide" open>
+          <summary><span>1</span>Configura el partido</summary>
+          <p>En el iPhone, toca <strong>Nuevo partido</strong>. Elige tenis o pádel y después individual, dobles o dobles mixtos. Introduce los nombres, elige quién saca primero y toca <strong>Iniciar partido</strong>.</p>
+          <p>¿Jugáis juntos? Activa <strong>Compartir por Bluetooth</strong>. Los jugadores cercanos pueden tocar <strong>Unirse con código</strong> e introducir tus seis dígitos. Compara los números en ambos teléfonos antes de tocar <strong>Permitir</strong>.</p>
+          <img src="../assets/screens/es-dark-setup.png" data-preview="setup" alt="Pantalla Nuevo partido con la opción de dobles de tenis seleccionada" width="504" height="1096" fetchpriority="low">
+        </details>
+        <details name="guide">
+          <summary><span>2</span>Anota cada punto</summary>
+          <p>Toca en el iPhone o el Watch el lado que ha ganado el punto. El círculo marca tu posición en la pista. La línea discontinua une a quien saca con quien recibe.</p>
+          <p>Para corregir un error, toca <strong>Deshacer</strong> y anota el punto de nuevo. En el Watch, desliza hacia la izquierda para ver la pista y otra vez para consultar las estadísticas.</p>
+          <img src="../assets/screens/es-dark-score.png" data-preview="score" alt="Partido de dobles con 30–15 y una línea entre quien saca y quien recibe" width="504" height="1096" loading="lazy">
+        </details>
+        <details name="guide">
+          <summary><span>3</span>Revisa los resultados</summary>
+          <p>Al terminar, toca <strong>Guardar y cerrar</strong>. Abre <strong>Historial</strong> con el icono del reloj para ver el resultado, compartir la tarjeta del partido o jugar la revancha.</p>
+          <p>Elige <strong>Tendencias</strong> para ver tu estado de forma o <strong>Cara a cara</strong> para comparar tus resultados frente a un rival.</p>
+          <img src="../assets/screens/es-dark-trends.png" data-preview="trends" alt="Ejemplo de porcentaje de victorias y gráfico de puntos ganados en los diez últimos partidos" width="504" height="1096" loading="lazy">
+        </details>
+        <a class="text-link mt-7" href="./support/">Más ayuda con Setpoint <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <a class="inline-flex items-center gap-2 font-semibold" href="./">
+      <img src="../assets/ball.svg" width="20" height="20" alt="">© 2026 Setpoint
+    </a>
+    <nav aria-label="Pie de página" class="flex flex-wrap gap-x-6 gap-y-3">
+      <a href="./#how-to-play">Cómo jugar</a>
+      <a href="./privacy/">Política de privacidad</a>
+      <a href="./support/">Soporte</a>
+      <a class="inline-flex items-center gap-1" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones de uso <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </footer>
+</body>
+</html>
